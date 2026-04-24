@@ -1,0 +1,8 @@
+RewriteEngine On
+# Menghilangkan .php dari URL
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Mencegah akses ke folder sensitif
+Options -Indexes
